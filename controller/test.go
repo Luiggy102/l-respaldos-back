@@ -1,16 +1,30 @@
 package controller
 
 import (
+	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/Luiggy102/l-respaldos-back/utils"
+	"github.com/jackc/pgx/v5"
 )
+
 type SaludoResponse struct {
 	Mensaje string `json:"mensaje"`
 }
 
-func TestController() http.HandlerFunc  {
+func TestController(conn *pgx.Conn) http.HandlerFunc  {
 	return func(w http.ResponseWriter, r *http.Request) {
-		utils.RespondwithJSON(w, http.StatusOK, SaludoResponse{Mensaje: "Hola desde Api"})
+		var(
+			mensaje string
+			err error
+		) 
+
+		err = conn.QueryRow(context.TODO(), "select version()").Scan(&mensaje)
+		if err != nil {
+			utils.RespondwithJSON(w, http.StatusInternalServerError, SaludoResponse{Mensaje: "Error"} )
+		}
+
+		utils.RespondwithJSON(w, http.StatusOK, SaludoResponse{Mensaje: fmt.Sprintf("Hola! %s", mensaje)})
 	}
 }

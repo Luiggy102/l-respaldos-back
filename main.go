@@ -46,7 +46,7 @@ func main()  {
 	}
 
 	// Rutas
-	router.HandleFunc("/api/test", controller.TestController()).Methods("GET")
+	router.HandleFunc("/api/test", controller.TestController(conn)).Methods("GET")
 
 	fmt.Println("Servidor corriendo en puerto", puerto)
 	err = http.ListenAndServe(fmt.Sprintf(":%s", puerto), router)
