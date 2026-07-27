@@ -9,6 +9,8 @@ type SaludoResponse struct {
 	Mensaje string `json:"mensaje"`
 }
 
-func TestController(w http.ResponseWriter, r *http.Request)  {
-	utils.RespondwithJSON(w, http.StatusOK, SaludoResponse{Mensaje: "Hola desde Api"})
+func TestController() http.HandlerFunc  {
+	return func(w http.ResponseWriter, r *http.Request) {
+		utils.RespondwithJSON(w, http.StatusOK, SaludoResponse{Mensaje: "Hola desde Api"})
+	}
 }

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"net/http"
@@ -8,6 +9,7 @@ import (
 
 	"github.com/Luiggy102/l-respaldos-back/controller"
 	"github.com/gorilla/mux"
+	"github.com/jackc/pgx/v5"
 	"github.com/joho/godotenv"
 )
 
@@ -22,10 +24,31 @@ func main()  {
 	puerto := os.Getenv("PUERTO")
 	router := mux.NewRouter()
 
-	// Rutas
-	router.HandleFunc("/api/test", controller.TestController).Methods("GET")
+	// Postgres
+	conn, err := pgx.Connect(context.Background(), os.Getenv("DB_URL"))
+	if err != nil {
+		log.Fatal("Error en conxión con base de datos")
+		return 
+	}
+	defer func()  {
+		err = conn.Close(context.Background())
+		if err != nil {
+			log.Printf("Error al cerrar la conexión: %v", err)
+		}
+	}()
 
-	fmt.Println("Server running on port", puerto)
+	// Ping
+	err = conn.Ping(context.Background())
+	fmt.Println("Base de datos conectada")
+	if err != nil {
+		log.Fatal("Error en ping con base de datos")
+		return 
+	}
+
+	// Rutas
+	router.HandleFunc("/api/test", controller.TestController()).Methods("GET")
+
+	fmt.Println("Servidor corriendo en puerto", puerto)
 	err = http.ListenAndServe(fmt.Sprintf(":%s", puerto), router)
 	if err != nil {
 		log.Fatal("Error al iniciar API")
