@@ -13,12 +13,12 @@ import (
 	"github.com/joho/godotenv"
 )
 
-func main()  {
+func main() {
 	var err error
 	err = godotenv.Load("./.env")
 	if err != nil {
 		log.Fatal("Error al cargar variables de entorno")
-		return 
+		return
 	}
 
 	puerto := os.Getenv("PUERTO")
@@ -28,9 +28,9 @@ func main()  {
 	conn, err := pgx.Connect(context.Background(), os.Getenv("DB_URL"))
 	if err != nil {
 		log.Fatal("Error en conxión con base de datos")
-		return 
+		return
 	}
-	defer func()  {
+	defer func() {
 		err = conn.Close(context.Background())
 		if err != nil {
 			log.Printf("Error al cerrar la conexión: %v", err)
@@ -42,11 +42,19 @@ func main()  {
 	fmt.Println("Base de datos conectada")
 	if err != nil {
 		log.Fatal("Error en ping con base de datos")
-		return 
+		return
 	}
 
 	// Rutas
 	router.HandleFunc("/api/test", controller.TestController(conn)).Methods("GET")
+
+	// Crud de rutas a respaldar
+
+	// Crud de destinos
+
+	// Crud de carpetas excluidas
+
+	// Vincular ruta con exclusión
 
 	fmt.Println("Servidor corriendo en puerto", puerto)
 	err = http.ListenAndServe(fmt.Sprintf(":%s", puerto), router)
