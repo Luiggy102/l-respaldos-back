@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:8080/api
+
+### Crear exclusión
+POST {{baseUrl}}/exclusiones
+Content-Type: application/json
+
+{
+    "patron": "examenes",
+    "global": true
+}
+
+### Listar exclusiones
+GET {{baseUrl}}/exclusiones
+
+### Listar exclusiones paginado
+GET {{baseUrl}}/exclusiones?pagina=1&cantidad=10
+
+### Obtener exclusión por id
+GET {{baseUrl}}/exclusiones/1
+
+### Actualizar exclusión
+PUT {{baseUrl}}/exclusiones/1
+Content-Type: application/json
+
+{
+    "patron": "vendor",
+    "global": false
+}
+
+### Eliminar exclusión
+DELETE {{baseUrl}}/exclusiones/3

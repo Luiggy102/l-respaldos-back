@@ -56,8 +56,18 @@ func main() {
 	router.HandleFunc("/api/destinos/{id}", controller.DeleteDestino(conn)).Methods("DELETE")
 
 	// Crud de rutas a respaldar
+	router.HandleFunc("/api/rutas", controller.GetRutas(conn)).Methods("GET")
+	router.HandleFunc("/api/rutas/{id}", controller.GetRutaById(conn)).Methods("GET")
+	router.HandleFunc("/api/rutas", controller.CreateRuta(conn)).Methods("POST")
+	router.HandleFunc("/api/rutas/{id}", controller.UpdateRuta(conn)).Methods("PUT")
+	router.HandleFunc("/api/rutas/{id}", controller.DeleteRuta(conn)).Methods("DELETE")
 
 	// Crud de carpetas excluidas
+	router.HandleFunc("/api/exclusiones", controller.GetExclusiones(conn)).Methods("GET")
+	router.HandleFunc("/api/exclusiones/{id}", controller.GetExclusionById(conn)).Methods("GET")
+	router.HandleFunc("/api/exclusiones", controller.CreateExclusion(conn)).Methods("POST")
+	router.HandleFunc("/api/exclusiones/{id}", controller.UpdateExclusion(conn)).Methods("PUT")
+	router.HandleFunc("/api/exclusiones/{id}", controller.DeleteExclusion(conn)).Methods("DELETE")
 
 	// Vincular ruta con exclusión
 

@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:8080/api
+
+### Crear ruta
+POST {{baseUrl}}/rutas
+Content-Type: application/json
+
+{
+    "ruta": "~/Documents/dev",
+    "alias": "dev",
+    "orden": 1
+}
+
+### Listar rutas
+GET {{baseUrl}}/rutas
+
+### Listar rutas paginado
+GET {{baseUrl}}/rutas?pagina=1&cantidad=10
+
+### Obtener ruta por id
+GET {{baseUrl}}/rutas/1
+
+### Actualizar ruta
+PUT {{baseUrl}}/rutas/1
+Content-Type: application/json
+
+{
+    "ruta": "~/Documents/dev-editado",
+    "alias": "dev editado",
+    "activo": true,
+    "orden": 2
+}
+
+### Eliminar ruta
+DELETE {{baseUrl}}/rutas/1
