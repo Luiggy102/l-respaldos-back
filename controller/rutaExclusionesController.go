@@ -10,10 +10,10 @@ import (
 	"github.com/Luiggy102/l-respaldos-back/modelos"
 	"github.com/Luiggy102/l-respaldos-back/utils"
 	"github.com/gorilla/mux"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func GetExclusionesDeRuta(conn *pgx.Conn) http.HandlerFunc {
+func GetExclusionesDeRuta(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rutaId, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -52,7 +52,7 @@ func GetExclusionesDeRuta(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func VincularExclusionARuta(conn *pgx.Conn) http.HandlerFunc {
+func VincularExclusionARuta(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rutaId, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -87,7 +87,7 @@ func VincularExclusionARuta(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func DesvincularExclusionDeRuta(conn *pgx.Conn) http.HandlerFunc {
+func DesvincularExclusionDeRuta(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rutaId, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {

@@ -11,9 +11,10 @@ import (
 	"github.com/Luiggy102/l-respaldos-back/utils"
 	"github.com/gorilla/mux"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func GetExclusiones(conn *pgx.Conn) http.HandlerFunc {
+func GetExclusiones(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		pagina, err := strconv.Atoi(r.URL.Query().Get("pagina"))
 		if err != nil || pagina < 1 {
@@ -52,7 +53,7 @@ func GetExclusiones(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func GetExclusionById(conn *pgx.Conn) http.HandlerFunc {
+func GetExclusionById(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -79,7 +80,7 @@ func GetExclusionById(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func CreateExclusion(conn *pgx.Conn) http.HandlerFunc {
+func CreateExclusion(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var req = modelos.ExclusionesCrear{}
 
@@ -110,7 +111,7 @@ func CreateExclusion(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func UpdateExclusion(conn *pgx.Conn) http.HandlerFunc {
+func UpdateExclusion(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -149,7 +150,7 @@ func UpdateExclusion(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func DeleteExclusion(conn *pgx.Conn) http.HandlerFunc {
+func DeleteExclusion(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {

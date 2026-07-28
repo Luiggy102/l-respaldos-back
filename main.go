@@ -9,7 +9,7 @@ import (
 
 	"github.com/Luiggy102/l-respaldos-back/controller"
 	"github.com/gorilla/mux"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 )
 
@@ -25,17 +25,12 @@ func main() {
 	router := mux.NewRouter()
 
 	// Postgres
-	conn, err := pgx.Connect(context.Background(), os.Getenv("DB_URL"))
+	conn, err := pgxpool.New(context.Background(), os.Getenv("DB_URL"))
 	if err != nil {
 		log.Fatal("Error en conxión con base de datos")
 		return
 	}
-	defer func() {
-		err = conn.Close(context.Background())
-		if err != nil {
-			log.Printf("Error al cerrar la conexión: %v", err)
-		}
-	}()
+	defer conn.Close()
 
 	// Ping
 	err = conn.Ping(context.Background())
@@ -73,6 +68,11 @@ func main() {
 	router.HandleFunc("/api/rutas/{id}/exclusiones", controller.GetExclusionesDeRuta(conn)).Methods("GET")
 	router.HandleFunc("/api/rutas/{id}/exclusiones", controller.VincularExclusionARuta(conn)).Methods("POST")
 	router.HandleFunc("/api/rutas/{id}/exclusiones/{exclusionId}", controller.DesvincularExclusionDeRuta(conn)).Methods("DELETE")
+
+	// Ejecuciones de respaldo
+	router.HandleFunc("/api/ejecuciones", controller.GetEjecuciones(conn)).Methods("GET")
+	router.HandleFunc("/api/ejecuciones/{id}", controller.GetEjecucionById(conn)).Methods("GET")
+	router.HandleFunc("/api/ejecuciones", controller.CreateEjecucion(conn)).Methods("POST")
 
 	fmt.Println("Servidor corriendo en puerto", puerto)
 	err = http.ListenAndServe(fmt.Sprintf(":%s", puerto), router)

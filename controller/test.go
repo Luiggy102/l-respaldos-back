@@ -6,14 +6,14 @@ import (
 	"net/http"
 
 	"github.com/Luiggy102/l-respaldos-back/utils"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type SaludoResponse struct {
 	Mensaje string `json:"mensaje"`
 }
 
-func TestController(conn *pgx.Conn) http.HandlerFunc  {
+func TestController(conn *pgxpool.Pool) http.HandlerFunc  {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var(
 			mensaje string

@@ -11,9 +11,10 @@ import (
 	"github.com/Luiggy102/l-respaldos-back/utils"
 	"github.com/gorilla/mux"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func GetRutas(conn *pgx.Conn) http.HandlerFunc {
+func GetRutas(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		pagina, err := strconv.Atoi(r.URL.Query().Get("pagina"))
 		if err != nil || pagina < 1 {
@@ -52,7 +53,7 @@ func GetRutas(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func GetRutaById(conn *pgx.Conn) http.HandlerFunc {
+func GetRutaById(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -79,7 +80,7 @@ func GetRutaById(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func CreateRuta(conn *pgx.Conn) http.HandlerFunc {
+func CreateRuta(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var req = modelos.RutasCrear{}
 
@@ -110,7 +111,7 @@ func CreateRuta(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func UpdateRuta(conn *pgx.Conn) http.HandlerFunc {
+func UpdateRuta(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -149,7 +150,7 @@ func UpdateRuta(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func DeleteRuta(conn *pgx.Conn) http.HandlerFunc {
+func DeleteRuta(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {

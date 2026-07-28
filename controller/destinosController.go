@@ -11,9 +11,10 @@ import (
 	"github.com/Luiggy102/l-respaldos-back/utils"
 	"github.com/gorilla/mux"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func GetDestinos(conn *pgx.Conn) http.HandlerFunc {
+func GetDestinos(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		pagina, err := strconv.Atoi(r.URL.Query().Get("pagina"))
 		if err != nil || pagina < 1 {
@@ -52,7 +53,7 @@ func GetDestinos(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func GetDestinoById(conn *pgx.Conn) http.HandlerFunc {
+func GetDestinoById(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -79,7 +80,7 @@ func GetDestinoById(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func CreateDestino(conn *pgx.Conn) http.HandlerFunc {
+func CreateDestino(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var err error
 		// decodicar json del body
@@ -114,7 +115,7 @@ func CreateDestino(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func UpdateDestino(conn *pgx.Conn) http.HandlerFunc {
+func UpdateDestino(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {
@@ -153,7 +154,7 @@ func UpdateDestino(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func DeleteDestino(conn *pgx.Conn) http.HandlerFunc {
+func DeleteDestino(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(mux.Vars(r)["id"])
 		if err != nil {

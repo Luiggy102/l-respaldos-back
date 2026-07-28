@@ -1,0 +1,19 @@
+@baseUrl = http://localhost:8080/api
+
+### Disparar ejecución de respaldo
+POST {{baseUrl}}/ejecuciones
+Content-Type: application/json
+
+{
+    "destino_id": 1,
+    "disparado_por": "manual"
+}
+
+### Listar ejecuciones
+GET {{baseUrl}}/ejecuciones
+
+### Listar ejecuciones paginado
+GET {{baseUrl}}/ejecuciones?pagina=1&cantidad=10
+
+### Ver detalle / progreso de una ejecución (polling)
+GET {{baseUrl}}/ejecuciones/1
