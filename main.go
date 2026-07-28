@@ -48,9 +48,14 @@ func main() {
 	// Rutas
 	router.HandleFunc("/api/test", controller.TestController(conn)).Methods("GET")
 
-	// Crud de rutas a respaldar
-
 	// Crud de destinos
+	router.HandleFunc("/api/destinos", controller.GetDestinos(conn)).Methods("GET")
+	router.HandleFunc("/api/destinos/{id}", controller.GetDestinoById(conn)).Methods("GET")
+	router.HandleFunc("/api/destinos", controller.CreateDestino(conn)).Methods("POST")
+	router.HandleFunc("/api/destinos/{id}", controller.UpdateDestino(conn)).Methods("PUT")
+	router.HandleFunc("/api/destinos/{id}", controller.DeleteDestino(conn)).Methods("DELETE")
+
+	// Crud de rutas a respaldar
 
 	// Crud de carpetas excluidas
 

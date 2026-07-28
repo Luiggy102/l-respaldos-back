@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:8080/api
+
+### Crear Destino
+POST {{baseUrl}}/destinos
+Content-Type: application/json
+
+{
+    "nombre": "PC Universidad 4",
+    "tipo": "ssh",
+    "ssh_usuario": "estudiante",
+    "host": "192.168.0.1",
+    "ruta_destino": "null"
+}
+
+### Listar destino
+GET {{baseUrl}}/destinos
+
+### Listar destino paginado
+GET {{baseUrl}}/destinos?pagina=1&cantidad=10
+
+### Obtener destino por id
+GET {{baseUrl}}/destinos/11
+
+### Actualizar destino
+PUT {{baseUrl}}/destinos/11
+Content-Type: application/json
+
+{
+    "nombre": "PC Universidad 2 editado",
+    "tipo": "ssh",
+    "ssh_usuario": "estudiante",
+    "host": "192.168.0.1",
+    "ruta_destino": "/home/estudiante/backups",
+    "activo": true
+}
+
+### Eliminar destino
+DELETE {{baseUrl}}/destinos/1
