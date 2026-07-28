@@ -70,6 +70,9 @@ func main() {
 	router.HandleFunc("/api/exclusiones/{id}", controller.DeleteExclusion(conn)).Methods("DELETE")
 
 	// Vincular ruta con exclusión
+	router.HandleFunc("/api/rutas/{id}/exclusiones", controller.GetExclusionesDeRuta(conn)).Methods("GET")
+	router.HandleFunc("/api/rutas/{id}/exclusiones", controller.VincularExclusionARuta(conn)).Methods("POST")
+	router.HandleFunc("/api/rutas/{id}/exclusiones/{exclusionId}", controller.DesvincularExclusionDeRuta(conn)).Methods("DELETE")
 
 	fmt.Println("Servidor corriendo en puerto", puerto)
 	err = http.ListenAndServe(fmt.Sprintf(":%s", puerto), router)

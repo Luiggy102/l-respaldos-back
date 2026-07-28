@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:8080/api
+
+### Listar exclusiones de una ruta
+GET {{baseUrl}}/rutas/1/exclusiones
+
+### Vincular exclusión a una ruta
+POST {{baseUrl}}/rutas/1/exclusiones
+Content-Type: application/json
+
+{
+    "exclusion_id": 1
+}
+
+### Desvincular exclusión de una ruta
+DELETE {{baseUrl}}/rutas/1/exclusiones/1
