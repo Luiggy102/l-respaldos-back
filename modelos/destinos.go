@@ -26,11 +26,19 @@ type DestinosCrear struct {
 }
 
 func (dc DestinosCrear) Validate() error {
-	return validation.ValidateStruct(&dc,
+	if err := validation.ValidateStruct(&dc,
 		validation.Field(&dc.Nombre, validation.Required),
-		validation.Field(&dc.Tipo, validation.Required),
-		validation.Field(&dc.SshUsuario, validation.Required),
-		validation.Field(&dc.Host, validation.Required),
+		validation.Field(&dc.Tipo, validation.Required, validation.In("ssh", "usb")),
+	); err != nil {
+		return err
+	}
+	if dc.Tipo == "ssh" {
+		return validation.ValidateStruct(&dc,
+			validation.Field(&dc.SshUsuario, validation.Required),
+			validation.Field(&dc.Host, validation.Required),
+		)
+	}
+	return validation.ValidateStruct(&dc,
 		validation.Field(&dc.RutaDestino, validation.Required),
 	)
 }
@@ -46,12 +54,19 @@ type DestinosEditar struct {
 }
 
 func (de DestinosEditar) Validate() error {
-	return validation.ValidateStruct(&de,
+	if err := validation.ValidateStruct(&de,
 		validation.Field(&de.Nombre, validation.Required),
-		validation.Field(&de.Tipo, validation.Required),
-		validation.Field(&de.SshUsuario, validation.Required),
-		validation.Field(&de.Host, validation.Required),
+		validation.Field(&de.Tipo, validation.Required, validation.In("ssh", "usb")),
+	); err != nil {
+		return err
+	}
+	if de.Tipo == "ssh" {
+		return validation.ValidateStruct(&de,
+			validation.Field(&de.SshUsuario, validation.Required),
+			validation.Field(&de.Host, validation.Required),
+		)
+	}
+	return validation.ValidateStruct(&de,
 		validation.Field(&de.RutaDestino, validation.Required),
-		validation.Field(&de.Activo, validation.Required),
 	)
 }
