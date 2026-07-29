@@ -146,8 +146,15 @@ func CreateEjecucion(conn *pgxpool.Pool) http.HandlerFunc {
 			return
 		}
 
-		// Rutas activas
-		rows, err := conn.Query(ctx, "select id, ruta from rutas where activo = true order by orden, id")
+		// Rutas activas vinculadas al destino
+		rows, err := conn.Query(ctx,
+			`select r.id, r.ruta
+			   from rutas r
+			   join destino_rutas dr on dr.ruta_id = r.id
+			  where dr.destino_id = $1 and r.activo = true
+			  order by r.orden, r.id`,
+			req.DestinoId,
+		)
 		if err != nil {
 			utils.RespondwithJSON(w, http.StatusInternalServerError, modelos.MensajeResponse{Mensaje: "Error en consulta a db"})
 			log.Default().Println(err.Error())
@@ -167,7 +174,7 @@ func CreateEjecucion(conn *pgxpool.Pool) http.HandlerFunc {
 		rows.Close()
 
 		if len(rutas) == 0 {
-			utils.RespondwithJSON(w, http.StatusBadRequest, modelos.MensajeResponse{Mensaje: "No hay rutas activas para respaldar"})
+			utils.RespondwithJSON(w, http.StatusBadRequest, modelos.MensajeResponse{Mensaje: "El destino no tiene rutas activas vinculadas"})
 			return
 		}
 

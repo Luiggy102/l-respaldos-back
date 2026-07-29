@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:8080/api
+
+### Listar rutas vinculadas a un destino
+GET {{baseUrl}}/destinos/1/rutas
+
+### Vincular una ruta a un destino
+POST {{baseUrl}}/destinos/1/rutas
+Content-Type: application/json
+
+{
+    "ruta_id": 1
+}
+
+### Desvincular una ruta de un destino
+DELETE {{baseUrl}}/destinos/1/rutas/1

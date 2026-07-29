@@ -1,5 +1,8 @@
 @baseUrl = http://localhost:8080/api
 
+### El destino debe tener rutas activas vinculadas (ver destinoRutasController.http),
+### si no, esto responde 400 "El destino no tiene rutas activas vinculadas"
+
 ### Disparar ejecución de respaldo
 POST {{baseUrl}}/ejecuciones
 Content-Type: application/json

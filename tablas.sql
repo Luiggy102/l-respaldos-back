@@ -47,6 +47,15 @@ CREATE TABLE ruta_exclusiones (
     PRIMARY KEY (ruta_id, exclusion_id)
 );
 
+-- Relación N:N: qué rutas se respaldan a qué destino
+CREATE TABLE destino_rutas (
+    destino_id  INT NOT NULL REFERENCES destinos(id) ON DELETE CASCADE,
+    ruta_id     INT NOT NULL REFERENCES rutas(id) ON DELETE CASCADE,
+    PRIMARY KEY (destino_id, ruta_id)
+);
+
+CREATE INDEX idx_destino_rutas_ruta ON destino_rutas(ruta_id);
+
 -- ============================================
 -- EJECUCIONES (una corrida completa, ej: --raart)
 -- ============================================
@@ -85,7 +94,7 @@ CREATE INDEX idx_ejecucion_items_ejecucion ON ejecucion_items(ejecucion_id);
 CREATE INDEX idx_ejecucion_items_ruta ON ejecucion_items(ruta_id);
 
 -- ============================================
--- PROGRAMACIONES (opcional: respaldos automáticos vía cron)
+-- PROGRAMACIONES (opcional: respaldos automáticos vía cron, No usado)
 -- ============================================
 CREATE TABLE programaciones (
     id          SERIAL PRIMARY KEY,

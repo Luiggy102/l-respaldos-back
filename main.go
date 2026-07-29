@@ -69,6 +69,11 @@ func main() {
 	router.HandleFunc("/api/rutas/{id}/exclusiones", controller.VincularExclusionARuta(conn)).Methods("POST")
 	router.HandleFunc("/api/rutas/{id}/exclusiones/{exclusionId}", controller.DesvincularExclusionDeRuta(conn)).Methods("DELETE")
 
+	// Vincular destino con rutas
+	router.HandleFunc("/api/destinos/{id}/rutas", controller.GetRutasDeDestino(conn)).Methods("GET")
+	router.HandleFunc("/api/destinos/{id}/rutas", controller.VincularRutaADestino(conn)).Methods("POST")
+	router.HandleFunc("/api/destinos/{id}/rutas/{rutaId}", controller.DesvincularRutaDeDestino(conn)).Methods("DELETE")
+
 	// Ejecuciones de respaldo
 	router.HandleFunc("/api/ejecuciones", controller.GetEjecuciones(conn)).Methods("GET")
 	router.HandleFunc("/api/ejecuciones/{id}", controller.GetEjecucionById(conn)).Methods("GET")
